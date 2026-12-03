@@ -34,7 +34,8 @@ const html = `<!DOCTYPE html>
     body { font-family: system-ui, sans-serif; background: #eef2f5; color: #1f2933; margin: 0; }
     main { max-width: 560px; margin: 48px auto; background: #fff; border-radius: 10px; padding: 32px 40px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
     h1 { margin: 0 0 4px; font-size: 28px; }
-    .sub { margin: 0 0 24px; color: #52606d; }
+    .sub { margin: 0 0 16px; color: #52606d; }
+    .rules { margin: 0 0 24px; padding: 12px 12px 12px 32px; background: #fff8e1; border-radius: 6px; line-height: 1.7; }
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #e4e7eb; }
     th { background: #f5f7fa; }
@@ -45,6 +46,11 @@ const html = `<!DOCTYPE html>
   <main>
     <h1>Library Fine Calculator</h1>
     <p class="sub">Fine charged for returning a book late</p>
+    <ul class="rules">
+      <li>Rs ${FIRST_WEEK_RATE} per day for the first 7 days</li>
+      <li>Rs ${LATER_RATE} per day after the first week</li>
+      <li>The fine never goes above Rs ${MAX_FINE}</li>
+    </ul>
     <table>
       <thead><tr><th>Days late</th><th>Fine</th></tr></thead>
       <tbody>
