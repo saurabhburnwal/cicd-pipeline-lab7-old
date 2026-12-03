@@ -1,6 +1,6 @@
 {
   "name": "library-fine-app",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Library fine calculator used to practise CI/CD with Jenkins and GitHub Actions",
   "main": "src/server.js",
   "scripts": {

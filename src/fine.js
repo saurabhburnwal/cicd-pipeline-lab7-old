@@ -10,9 +10,10 @@ function calculateFine(daysLate) {
   if (!Number.isInteger(daysLate) || daysLate < 0) {
     throw new Error("daysLate must be a whole number, 0 or more");
   }
-  const firstWeekDays = Math.min(daysLate, 7);
-  const laterDays = Math.max(daysLate - 7, 0);
-  const fine = firstWeekDays * FIRST_WEEK_RATE + laterDays * LATER_RATE;
+  let fine = 0;
+  for (let day = 1; day < daysLate; day++) {
+    fine += day <= 7 ? FIRST_WEEK_RATE : LATER_RATE;
+  }
   return Math.min(fine, MAX_FINE);
 }
 
