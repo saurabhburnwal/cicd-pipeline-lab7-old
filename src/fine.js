@@ -11,7 +11,7 @@ function calculateFine(daysLate) {
     throw new Error("daysLate must be a whole number, 0 or more");
   }
   let fine = 0;
-  for (let day = 1; day < daysLate; day++) {
+  for (let day = 1; day <= daysLate; day++) {
     fine += day <= 7 ? FIRST_WEEK_RATE : LATER_RATE;
   }
   return Math.min(fine, MAX_FINE);
